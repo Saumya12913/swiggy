@@ -1,6 +1,10 @@
 import axios from 'axios';
+import { localDemoAdapter } from './localDemoAdapter';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
+const IS_STATIC_DEMO =
+  import.meta.env.VITE_DEMO_STATIC === 'true' ||
+  (typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io') && !import.meta.env.VITE_API_URL);
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -8,6 +12,7 @@ const api = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
+  ...(IS_STATIC_DEMO && { adapter: localDemoAdapter }),
 });
 
 api.interceptors.request.use((config) => {

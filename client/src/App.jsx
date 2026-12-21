@@ -1,4 +1,10 @@
-import { BrowserRouter, Routes, Route, Navigate, useLocation, Outlet } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Routes, Route, Navigate, useLocation, Outlet } from 'react-router-dom';
+
+const Router =
+  import.meta.env.VITE_DEMO_STATIC === 'true' ||
+  (typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io'))
+    ? HashRouter
+    : BrowserRouter;
 import { Loader2 } from 'lucide-react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
@@ -70,7 +76,7 @@ const AdaptiveExploreShell = () => {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <Router>
       <ToastProvider>
         <AuthProvider>
           <CircleProvider>
@@ -112,6 +118,6 @@ export default function App() {
           </CircleProvider>
         </AuthProvider>
       </ToastProvider>
-    </BrowserRouter>
+    </Router>
   );
 }

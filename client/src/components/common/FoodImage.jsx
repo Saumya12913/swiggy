@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { Utensils } from 'lucide-react';
+import { assetUrl } from '../../utils/assetUrl';
 
 export const FoodImage = ({ src, alt, className = '', fallbackLabel }) => {
   const [failed, setFailed] = useState(false);
+  const resolved = assetUrl(src);
 
-  if (!src || failed) {
+  if (!resolved || failed) {
     return (
       <div
         className={`flex flex-col items-center justify-center bg-gradient-to-br from-brand-50 to-orange-100 text-brand-500 ${className}`}
@@ -21,7 +23,7 @@ export const FoodImage = ({ src, alt, className = '', fallbackLabel }) => {
 
   return (
     <img
-      src={src}
+      src={resolved}
       alt={alt || 'Dish'}
       loading="lazy"
       onError={() => setFailed(true)}
