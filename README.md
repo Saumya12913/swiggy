@@ -129,14 +129,3 @@ Demo Coupon Codes:
 
 ---
 
-## Recommended Hackathon Judge Walkthrough
-
-1. Open `/` and click **Try 1-Click Demo Login** (or **Get Started**).
-2. Sign in as **Aarav Sharma** (`aarav@iitb.ac.in`).
-3. Explore the 3-column Dashboard with budget card, categories, popular dishes, and live right-side Group Order panel.
-4. Click **Create Meal Circle** -> generate & copy your unique join code.
-5. Open **Meal Circles** -> **Hostel 4 Exam Night Dinner (`CB-EXAM26`)** to see submitted preferences, avatar badges, and status stepper.
-6. Click **Generate Recommendations** to inspect transparent compatibility scores and per-member dish combos.
-7. Click **Load Combo into Group Cart** -> toggle **Equal / Pay for Yourselves / Custom Split** and apply coupon **`CIRCLE50`**.
-8. Click **Review Consolidated Order** -> confirm the demo simulation order and inspect it in **My Orders**.
-9. Visit **Settings** to inspect the Swiggy MCP capability map, database status, or reset demo data.
